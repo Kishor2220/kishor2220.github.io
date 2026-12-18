@@ -1,11 +1,19 @@
 # Kishor Y · Data Engineering & Analytics
 
-[Open the portfolio](https://kishor2220.github.io/) · [Public Python and SQL examples](https://github.com/Kishor2220/Kishor2220/tree/main/examples)
+[Live portfolio](https://kishor2220.github.io/) · [Public Python and SQL examples](https://github.com/Kishor2220/Kishor2220/tree/main/examples)
 
-The website runs as static HTML, CSS and JavaScript on GitHub Pages. To preview locally, run `python -m http.server 8000` from this directory, then visit http://localhost:8000.
+This is a static GitHub Pages site. Open index.html in a browser or serve the directory with `python -m http.server 8000`. No installation or build step is needed.
 
-ReturnIQ-360 uses three synthetic items for a browser recreation of the reporting workflow. Drive Sentinel matches synthetic timestamps on a shared clock. The driving image is an AI-generated illustration. Neither demo connects to a private database or camera. The theme preference is stored locally.
+## Customize
 
-The Hackathons section presents two in-browser examples using sample data. StackPulse simulates consecutive HTTP checks and recovery. SmartVerify connects sample fields to a fictional product label. Their source links require repository access. The demos work without credentials or external services.
+- Edit index.html for content, links, navigation, social sharing metadata and sample counters. Keep the five existing section IDs for shared links.
+- Set the colors in the :root and light theme blocks in style.css. Canvas colors are in resize() in script.js. The roles array controls the cycling introduction.
+- Keep the image files and Kishor-Y-Resume.pdf beside index.html. The portrait has a custom SVG clip path for this photo. For a different photo, update the path or remove the clip-path attribute on the SVG image.
+- In script.js, certificate() displays a text transcript. To show a signed certificate later, add a public copy and link it in that function.
+- Push changes to main. The Pages source is the repository root. Check the Pages deployment under Actions. For changes to CSS or JS, update their version query strings in index.html to refresh cached assets.
 
-Manrope and Instrument Serif are self-hosted. See FONT-LICENSES.txt for attribution and license terms.
+## Demonstrations
+
+The four demos use local examples. StackPulse simulates HTTP failures and recovery. SmartVerify pairs sample fields with a fictional product label. Those project repositories require access. ReturnIQ-360 uses synthetic items and Drive Sentinel matches synthetic camera events. The driver image is an AI-generated illustration. The GlobeNER highlights are a prepared example. No demo connects to private services.
+
+Desktop scroll enhancements use optional Lenis and GSAP ScrollTrigger via jsDelivr. The core site, local fonts and demos work without those libraries. The theme preference is stored locally. Font attribution and terms are in FONT-LICENSES.txt.
