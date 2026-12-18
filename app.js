@@ -32,7 +32,8 @@ $('#close').onclick=()=>dialog.close();
 dialog.onclose=()=>clearInterval(timer);
 dialog.onclick=e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}};
 document.querySelectorAll('[data-demo]').forEach(button=>button.onclick=()=>{
-  if(button.dataset.demo==='return')returns();else drive();
+  const demos={return:returns,drive,pulse,verify};
+  demos[button.dataset.demo]();
   dialog.showModal();dialog.scrollTop=0;
 });
 function returns(){
@@ -105,4 +106,87 @@ function drive(){
   $('#brake').onclick=()=>{time.value=1010;update()};
   $('#clutch').onclick=()=>{time.value=1995;update()};
   update();
+}
+
+function hackathon(name, project, stack, intro, content, note){
+  $('#demoName').textContent=name;
+  $('#body').innerHTML=`
+    <div class="tags">${stack.map(item=>'<span>'+item+'</span>').join('')}</div>
+    <p>${intro}</p>
+    ${content}
+    <div class="demo-info">${note}</div>
+    <a class="demo-source" href="https://github.com/Kishor2220/${project}">
+      <svg class="i"><use href="#gh"/></svg> Private repository · access required ↗
+    </a>`;
+}
+
+function pulse(){
+  hackathon('StackPulse','stackpulse-avishkar26',['AVISHKAR ’26','Next.js','Node.js','Supabase'],
+    'StackPulse checks websites and APIs, tracks response times and shares outages on a public status page. Try three failed checks in a row, then restore the service.',
+    `<div class="report">
+      <h3>Sample checkout API</h3>
+      <div class="trail" aria-hidden="true"></div>
+      <div id="outcome" role="status"></div>
+      <div class="control">
+        <button class="btn primary" id="fail">Fail check</button>
+        <button class="btn" id="pass">Pass check</button>
+        <button class="more" id="reset">Reset</button>
+      </div></div>`,
+    'This simulation uses sample HTTP responses. In the prototype, a background worker checks the endpoint and can email the owner when an incident opens or resolves.');
+  const history=[];
+  let failures=0;
+  function draw(message){
+    $('.trail').innerHTML=history.map(code=>'<span class="'+(code===200?'ok':'fail')+'">'+code+'</span>').join('');
+    $('#outcome').textContent=message;
+  }
+  function reset(){
+    history.splice(0,history.length,200,200,200);
+    failures=0;
+    draw('Operational. The last three checks returned HTTP 200.');
+  }
+  function check(code){
+    history.push(code);
+    if(history.length>7)history.shift();
+    if(code===200){
+      draw(failures>=3?'Incident resolved. The API returned HTTP 200.':'Operational. The failure count is back to zero.');
+      failures=0;
+    }else{
+      failures++;
+      draw(failures>=3?'Incident open. The public status page shows an outage after '+failures+' consecutive failures.':'HTTP 503 · '+failures+' of 3 consecutive failures. No incident yet.');
+    }
+  }
+  $('#fail').onclick=()=>check(503);
+  $('#pass').onclick=()=>check(200);
+  $('#reset').onclick=reset;
+  reset();
+}
+
+function verify(){
+  const fields=[
+    ['Net weight','Net wt. 250 g','250 g'],
+    ['Retail price','MRP ₹180','₹180'],
+    ['Packing date','Packed 04/2026','04/2026'],
+    ['Origin','Origin India','India']
+  ];
+  hackathon('SmartVerify','Smartverify',['React','FastAPI','PaddleOCR','OpenCV'],
+    'SmartVerify reads text from package photos and shows inspectors where each value came from. Choose a field to find it on this sample label.',
+    `<div class="report">
+      <div class="inspection">
+        <div class="labelcard"><h3>Green Tea</h3>${fields.map(f=>'<div>'+f[1]+'</div>').join('')}</div>
+        <div class="fieldlist" role="group" aria-label="Label fields">${fields.map(f=>'<button>'+f[0]+'</button>').join('')}</div>
+      </div>
+      <div id="evidence" role="status" style="margin-top:18px;font-weight:700"></div>
+    </div>`,
+    'This walkthrough uses prepared sample results. The prototype uses optical character recognition (OCR) and the position of text on a package to pair each field with its value.');
+  const buttons=Array.from(document.querySelectorAll('.fieldlist button'));
+  const regions=document.querySelectorAll('.labelcard div');
+  function select(i){
+    buttons.forEach((button,j)=>{
+      button.setAttribute('aria-pressed', String(j===i));
+      regions[j].classList.toggle('selected',j===i);
+    });
+    $('#evidence').textContent=fields[i][0]+' · '+fields[i][2];
+  }
+  buttons.forEach((button,i)=>button.onclick=()=>select(i));
+  select(0);
 }
