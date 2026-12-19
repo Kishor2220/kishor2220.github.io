@@ -28,7 +28,7 @@
         if (localStorage.kyTheme === "light") document.documentElement.dataset.theme = "light";
       } catch {}
     </script>
-    <script defer src="script.js?v=6"></script>
+    <script defer src="script.js?v=7"></script>
   </head>
   <body id="top">
     <a href="#main" class="skip">Skip to content</a>
@@ -105,11 +105,11 @@
             </h1>
             <div class="role">
               <span class="sr">Data Engineering &amp; Analytics</span
-              ><span aria-hidden="true" id="role">Data Engineer</span>
+              ><span aria-hidden="true" id="role">Data Science Student</span>
             </div>
             <p>
-              I build data pipelines with Python and SQL, turn the results into Power BI dashboards, and
-              prototype tools at hackathons.
+              I’m a Data Science student graduating in 2028. I build Python and SQL data pipelines,
+              validate the underlying records, and turn the results into Power BI reports.
             </p>
             <div class="links">
               <a class="btn primary" href="#projects"
@@ -178,7 +178,7 @@
             <div class="ri-intro">
               <span class="kind">E-commerce analytics</span>
               <h3 id="returniq-title">ReturnIQ-360</h3>
-              <p>What does a return cost beyond the refund? I combined historical Olist sales with simulated returns to measure shipping, repairs and recovered value.</p>
+              <p>What does a return cost beyond the refund? I combined historical Olist sales with simulated returns to measure shipping, repairs and recovered value. The saved report includes legacy repeated cases; new simulator batches exclude previously processed items.</p>
               <dl class="ri-counts">
                 <div><dt>Orders</dt><dd data-count>99,441</dd></div>
                 <div><dt>Items</dt><dd data-count>112,650</dd></div>
@@ -187,6 +187,7 @@
               <div class="ri-links">
                 <button class="btn primary" data-demo="return">Run simulation →</button>
                 <a class="more" href="https://github.com/Kishor2220/ReturnIQ-360-Analytics"><svg class="i"><use href="#gh" /></svg>Source code</a>
+                <a class="more" href="https://github.com/Kishor2220/ReturnIQ-360-Analytics/blob/main/KNOWN_LIMITATIONS.md">Data limitations</a>
               </div>
             </div>
             <div id="ri-home">
@@ -219,7 +220,7 @@
                     </select>
                     <button id="ri-next" aria-label="Next report page"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
                   </div>
-                  <p id="ri-note" aria-live="polite" aria-atomic="true">Historical sales totaled R$13.59M. Across 480 simulated requests, 83.54% were approved.</p>
+                  <p id="ri-note" aria-live="polite" aria-atomic="true">Captured report: R$13.59M in historical sales and 480 simulated requests, of which 83.54% were approved. These are not observed customer returns.</p>
                   <div id="ri-model" hidden>
                     <label for="ri-rate">Try a hypothetical loss reduction</label>
                     <input type="range" min="0" max="30" step="1" value="0" id="ri-rate" />
@@ -248,8 +249,7 @@
             <div class="work-copy">
               <h3>Drive Sentinel</h3>
               <p>
-                Find the camera frames closest to a pedal event. See what a reviewer gets when one camera
-                drops out.
+                Match timestamped simulated pedal events to nearby camera frames and flag missing evidence. This is a stationary mock-test prototype; physical timing and biometric accuracy are not established.
               </p>
               <div class="tags"><span>OpenCV</span><span>FastAPI</span><span>SQLite</span></div>
               <div class="ri-links">
@@ -266,7 +266,7 @@
             </div>
             <div class="work-copy">
               <h3>GlobeNER 2.0</h3>
-              <p>Find people, places and organizations in English text, and match numbers across scripts.</p>
+              <p>Extract entities from English text with a local model and rules for structured fields across numeral scripts. Graph links describe co-occurrence, not verified relationships.</p>
               <div class="tags"><span>Node.js</span><span>React</span><span>SQLite</span></div>
               <a class="more" href="https://github.com/Kishor2220/GlobeNER-2.O">View on GitHub ↗</a>
             </div>
@@ -307,7 +307,7 @@
                 <path d="M2 21h8l5-15 8 28 5-18 3 5h7" />
               </svg>
               <h3>StackPulse</h3>
-              <p>Track uptime and share service status</p>
+              <p>Explore uptime and service-status logic using sample monitor data</p>
               <button class="launch" data-demo="pulse" aria-label="Try the StackPulse demo">
                 Try demo <svg class="i"><use href="#ext" /></svg>
               </button>
@@ -352,7 +352,7 @@
                 />
               </svg>
               <h3>SmartVerify</h3>
-              <p>Read product labels with OCR</p>
+              <p>Explore OCR-assisted product label review using a fictional sample</p>
               <button class="launch" data-demo="verify" aria-label="Try the SmartVerify demo">
                 Try demo <svg class="i"><use href="#ext" /></svg>
               </button>
