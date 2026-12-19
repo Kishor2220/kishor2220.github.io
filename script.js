@@ -332,6 +332,100 @@ for (const link of document.querySelectorAll("[data-certificate]")) {
   });
 }
 
+// Each screenshot is independent of the local PostgreSQL instance.
+// Only the navigation and hypothetical savings calculator run in the browser.
+const reportViewer = $("#ri-viewer");
+function enableReport() {
+  const gallery = $("#ri-gallery"), open = $("#ri-open"), zoom = $("#ri-zoom");
+  const select = $("#ri-select"), image = $("#ri-image"), viewport = $(".ri-viewport");
+  const pages = [...select.options];
+  const notes = [
+    $("#ri-note").textContent,
+    "401 requests were approved and 79 rejected. “Not as described” was the leading reason, with 171 of 480 requests.",
+    "Reverse shipping cost R$180,375.38, nearly three times the refunds. After recovery, simulated net loss was R$217,169.",
+    "The 401 refunded cases took 238.02 hours on average from request to refund. Of those items, 116 went back into stock.",
+    "The screenshot shows a 0% reduction. Use the calculator below to explore savings on R$217,169 of simulated net loss.",
+    "The report flagged 1,627 items with no category. It found zero duplicate item keys and a reconciliation difference of R$0.00.",
+  ];
+  const rate = $("#ri-rate"), currency = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function estimate() {
+    const saved = 217169 * rate.valueAsNumber / 100;
+    $("#ri-result").textContent = rate.value + "% · Save R$" + currency.format(saved) +
+      " · Remaining loss R$" + currency.format(217169 - saved);
+  }
+  rate.oninput = estimate;
+  estimate();
+
+  // Hit areas align with the six sidebar entries on the original 1327 × 746 pages.
+  // The native selector provides the same navigation on small screens and keyboards.
+  const menu = document.createElement("div");
+  menu.className = "ri-menu";
+  pages.forEach((option, i) => {
+    const entry = document.createElement("button");
+    entry.tabIndex = -1;
+    entry.setAttribute("aria-label", "Show " + option.text);
+    entry.onclick = () => show(i);
+    menu.append(entry);
+  });
+  image.after(menu);
+  function magnify(on) {
+    viewport.classList.toggle("zoomed", on);
+    zoom.textContent = on ? "Fit page" : "Zoom in";
+    zoom.setAttribute("aria-pressed", String(on));
+    viewport.scrollTo(0, 0);
+  }
+  function show(index) {
+    const i = (index + pages.length) % pages.length;
+    select.selectedIndex = i;
+    image.classList.remove("loaded");
+    image.src = "returniq/" + pages[i].value + ".png";
+    image.alt = "ReturnIQ-360 Power BI screenshot — " + pages[i].text;
+    open.href = image.src;
+    $("#ri-number").textContent = (i + 1) + " / " + pages.length;
+    $("#ri-note").textContent = notes[i];
+    $("#ri-model").hidden = pages[i].value !== "what-if";
+    magnify(false);
+  }
+  image.onload = () => image.classList.add("loaded");
+  $("#ri-prev").onclick = () => show(select.selectedIndex - 1);
+  $("#ri-next").onclick = () => show(select.selectedIndex + 1);
+  select.onchange = () => show(select.selectedIndex);
+  gallery.addEventListener("keydown", (e) => {
+    if (e.target.matches("input,select") || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      show(select.selectedIndex + (e.key === "ArrowLeft" ? -1 : 1));
+    }
+  });
+  if (!reportViewer.showModal) return;
+  function expand() {
+    $("#ri-home").style.minHeight = gallery.offsetHeight + "px";
+    reportViewer.append(gallery);
+    zoom.hidden = false;
+    open.textContent = "Close ×";
+    reportViewer.showModal();
+    reportViewer.scrollTop = 0;
+    open.focus({ preventScroll: true });
+  }
+  open.onclick = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (reportViewer.open) reportViewer.close();
+    else expand();
+  };
+  zoom.onclick = () => magnify(!viewport.classList.contains("zoomed"));
+  image.onclick = () => reportViewer.open ? zoom.click() : expand();
+  reportViewer.onclose = () => {
+    magnify(false);
+    $("#ri-home").append(gallery);
+    $("#ri-home").style.minHeight = "";
+    zoom.hidden = true;
+    open.textContent = "Full screen";
+    open.focus({ preventScroll: true });
+  };
+}
+enableReport();
+
 // Motion controls and progressive enhancement
 const all = (s) => [...document.querySelectorAll(s)];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -532,7 +626,7 @@ document.addEventListener("pointermove", (e) => {
   if (!trail) follow();
 });
 document.documentElement.onpointerleave = () => (cursor.style.opacity = "0");
-for (const element of all(".grid article,.links a,.resume")) {
+for (const element of all(".grid article:not(#returniq),.links a,.resume")) {
   const card = element.matches("article");
   element.addEventListener("pointermove", (e) => {
     if (!desktop.matches || paused) return;
@@ -620,7 +714,7 @@ function enhance() {
       autoRaf: true,
       anchors: false,
       lerp: 0.14,
-      prevent: () => dialog.open,
+      prevent: () => dialog.open || reportViewer.open,
     });
   }
   if (!window.ScrollTrigger || !window.gsap) return;
