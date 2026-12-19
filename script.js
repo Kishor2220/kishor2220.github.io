@@ -54,7 +54,7 @@ document.querySelectorAll("[data-demo]").forEach(
 function returns() {
   $("#demoName").textContent = "ReturnIQ-360";
   $("#body").innerHTML =
-    `<p>Follow a delivered item from an order file to a report. Each item can be returned only once.</p>
+    `<p>Follow a synthetic delivered item from input to report. This demo prevents repeat processing of the same item.</p>
   <div class="pipe"><span>CSV</span><span>PostgreSQL</span><span>Python</span><span>SQL views</span><span>Power BI</span></div>
   <div class="control"><label for="item">Order · item</label><select id="item"><option>1042 · 2</option><option>1043 · 1</option><option>1045 · 3</option></select><button class="btn primary" id="run">Simulate return</button><button class="more" id="reset">Reset</button></div>
   <div id="status" role="status">Choose an item, then run the pipeline. The preview shows estimated costs for the selected item.</div>
@@ -345,7 +345,7 @@ function enableReport() {
     "Reverse shipping cost R$180,375.38, nearly three times the refunds. After recovery, simulated net loss was R$217,169.",
     "The 401 refunded cases took 238.02 hours on average from request to refund. Of those items, 116 went back into stock.",
     "The screenshot shows a 0% reduction. Use the calculator below to explore savings on R$217,169 of simulated net loss.",
-    "The report flagged 1,627 items with no category. It found zero duplicate item keys and a reconciliation difference of R$0.00.",
+    "The report flags 1,627 items with no category and R$0.00 reconciliation. The historical sales item keys are unique; simulated cases include legacy repeated items across runs.",
   ];
   const rate = $("#ri-rate"), currency = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   function estimate() {
@@ -434,7 +434,7 @@ const hero = $(".hero"),
   art = $(".art"),
   role = $("#role"),
   motion = $("#motion");
-const roles = ["Data Engineer", "Analytics Builder", "Hackathon Prototyper"];
+const roles = ["Data Science Student", "Data Engineering", "Analytics Projects"];
 let paused = reduce.matches,
   heroVisible = true,
   roleIndex = 0,
