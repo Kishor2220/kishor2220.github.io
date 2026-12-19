@@ -1641,10 +1641,136 @@ dialog .tags {
 .pipe span {
   font-size: 12px;
 }
-.cert {
-  border-left: 2px solid var(--blue);
-  padding-left: 18px;
-  margin: 20px 0;
+/* Each original page fits inside the preview, including the portrait letter. */
+.credentials {
+  --award: #ffce76;
+  gap: 18px;
+}
+[data-theme="light"] .credentials {
+  --award: #905300;
+}
+.credential {
+  --tone: var(--blue);
+  display: flex;
+  flex-direction: column;
+}
+.credential.intern {
+  --tone: var(--cyan);
+}
+.credential.award {
+  --tone: var(--award);
+}
+.paper {
+  position: relative;
+  flex: none;
+  min-height: 0;
+  aspect-ratio: 1.42;
+  width: 100%;
+  max-height: 300px;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--tone) 18%, transparent), transparent 85%),
+    radial-gradient(var(--line) 0.8px, transparent 1px) 0 0 / 12px 12px,
+    var(--wash);
+}
+.paper img {
+  position: absolute;
+  inset: 8% 6.5%;
+  width: 87%;
+  height: 84%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px #0003);
+}
+.record {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 700 12px/1.4 Manrope, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+.kind .i {
+  width: 18px;
+  height: 18px;
+  stroke-linejoin: round;
+}
+.record h3 {
+  font-size: clamp(21px, 1.7vw, 24px);
+  line-height: 1.15;
+  margin-top: 13px;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.record p {
+  margin: 8px 0 18px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.when {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.record a {
+  margin-top: 15px;
+  width: 100%;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.record a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.credential:focus-within {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+dialog.viewer {
+  width: min(94%, 960px);
+  padding: clamp(14px, 2vw, 24px);
+  max-height: 95dvh;
+}
+.viewer h2 {
+  font-size: clamp(19px, 2.4vw, 26px);
+}
+.viewer #close {
+  flex: none;
+  margin-left: 12px;
+}
+.viewer img {
+  display: block;
+  margin: 14px auto;
+  max-width: 100%;
+  max-height: max(160px, 95dvh - 150px);
+  object-fit: contain;
+}
+.viewer .more {
+  padding-block: 5px;
+}
+@media (min-width: 600px) {
+  .record h3 {
+    min-height: 2.3em;
+  }
+  .grid.credentials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1130px) {
+  .grid.credentials {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
 }
 .inspection {
   gap: 10px;
@@ -1766,6 +1892,8 @@ dialog .tags {
   .brand img {
     width: 52px;
   }
+}
+@media (min-width: 960px) {
   nav,
   nav.open {
     display: flex;
@@ -1782,6 +1910,8 @@ dialog .tags {
   .actions {
     gap: 20px;
   }
+}
+@media (min-width: 800px) {
   .intro {
     grid-template-columns: 54% 46%;
     gap: 0;

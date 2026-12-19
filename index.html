@@ -22,13 +22,13 @@
     <link rel="icon" href="favicon.svg" />
     <link rel="preload" href="space.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="portrait.jpg" as="image" />
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=5" />
     <script>
       try {
         if (localStorage.kyTheme === "light") document.documentElement.dataset.theme = "light";
       } catch {}
     </script>
-    <script defer src="script.js"></script>
+    <script defer src="script.js?v=5"></script>
   </head>
   <body id="top">
     <a href="#main" class="skip">Skip to content</a>
@@ -69,8 +69,12 @@
           ><img src="favicon.svg" width="52" height="42" alt="Kishor Y, home"
         /></a>
         <nav id="nav" aria-label="Main">
-          <a href="#hackathons">Hackathons</a><a href="#projects">Projects</a
-          ><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#hackathons">Hackathons</a>
+          <a href="#achievements">Certificates</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
         </nav>
         <div class="actions">
           <button id="theme" aria-label="Switch theme">
@@ -161,92 +165,6 @@
         <button id="motion" aria-label="Pause animations" title="Pause animations">
           <svg class="i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg>
         </button>
-      </section>
-      <!-- Both hackathon walkthroughs run with local sample data. -->
-      <section class="wrap block" id="hackathons">
-        <div class="row heading">
-          <h2>Hackathon projects</h2>
-          <a class="more" href="#projects"
-            >Other projects <svg class="i"><use href="#down" /></svg
-          ></a>
-        </div>
-        <div class="grid hacks">
-          <article class="hack pulse" id="stackpulse">
-            <div class="hack-copy">
-              <svg class="app-icon" viewBox="0 0 40 40" aria-hidden="true">
-                <path d="M2 21h8l5-15 8 28 5-18 3 5h7" />
-              </svg>
-              <h3>StackPulse</h3>
-              <p>Track uptime and share service status</p>
-              <button class="launch" data-demo="pulse" aria-label="Try the StackPulse demo">
-                Try demo <svg class="i"><use href="#ext" /></svg>
-              </button>
-            </div>
-            <div
-              class="monitor"
-              role="img"
-              aria-label="Sample monitor showing operational, 99.98% uptime, 138 ms response time"
-            >
-              <div class="screenhead"><i></i><i></i><i></i><small>StackPulse</small></div>
-              <div class="screenbody">
-                <b><i></i> Operational</b> <small>Uptime</small><strong data-count>99.98%</strong>
-                <div class="ticks">
-                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
-                  ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
-                  ><i></i><i></i><i></i><i></i><i></i><i></i>
-                </div>
-                <small>Response time</small><strong data-count>138 ms</strong>
-                <svg viewBox="0 0 220 70">
-                  <defs>
-                    <linearGradient id="lit" x2="0" y2="1">
-                      <stop stop-color="#6df5d5" stop-opacity=".4" />
-                      <stop offset="1" stop-color="#6df5d5" stop-opacity="0" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M0 49 12 43 19 45 33 32 44 40 50 39 57 11 62 54 70 47 80 44 88 37 99 40 108 28 120 36 131 30 141 38 151 4 156 42 167 32 177 37 190 29 200 34 220 23V70H0Z"
-                    fill="url(#lit)"
-                    stroke="#61eac6"
-                    stroke-width="2.5"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </div>
-            </div>
-          </article>
-          <article class="hack verify" id="smartverify">
-            <div class="hack-copy">
-              <svg class="app-icon" viewBox="0 0 40 40" aria-hidden="true">
-                <path
-                  d="M4 13V7q0-3 3-3h6m14 0h6q3 0 3 3v6m0 14v6q0 3-3 3h-6m-14 0H7q-3 0-3-3v-6M11 20l6 6 12-13"
-                />
-              </svg>
-              <h3>SmartVerify</h3>
-              <p>Read product labels with OCR</p>
-              <button class="launch" data-demo="verify" aria-label="Try the SmartVerify demo">
-                Try demo <svg class="i"><use href="#ext" /></svg>
-              </button>
-            </div>
-            <div
-              class="scanner"
-              role="img"
-              aria-label="Sample label for loose leaf green tea, 250 grams, MRP 180 rupees"
-            >
-              <div class="packet">
-                <div class="seam"></div>
-                <div class="leaf">✳</div>
-                <strong>Green Tea</strong><small>Loose Leaf</small>
-                <div class="labelprint">
-                  <b>Net wt. 250 g</b><b>MRP ₹180</b>
-                  <div></div>
-                </div>
-                <div class="seam"></div>
-              </div>
-              <div class="scanbox"><i></i></div>
-              <div class="verified">✓</div>
-            </div>
-          </article>
-        </div>
       </section>
       <section class="wrap block" id="projects">
         <div class="row heading pinned">
@@ -352,18 +270,157 @@
               During my six-month AI/ML internship, I worked on multilingual named entity recognition,
               identifying people, places and organizations in text.
             </p>
-            <button class="more" data-demo="certificate">
+            <a class="more" data-certificate href="certificates/capulus.webp">
               View completion certificate <svg class="i"><use href="#ext" /></svg>
-            </button>
+            </a>
           </div>
         </article>
       </section>
-      <section class="wrap block" id="achievements">
-        <div class="heading"><h2>Achievements &amp; Certificates</h2></div>
-        <div class="grid bio">
-          <article><h3>AIgnite 2.0 — TECHXHIBIT</h3><strong>Third Place · Eco for Change</strong><p>13–14 October 2025 · Adichunchanagiri Institute of Technology</p></article>
-          <article><h3>Smart India Internal Hackathon 2026</h3><strong>Certificate of Participation</strong><p>11–12 September 2026 · Adichunchanagiri Institute of Technology</p></article>
-          <article><h3>AVISHKAR 2K26</h3><strong>Certificate of Participation</strong><p>25–26 November 2026 · Adichunchanagiri Institute of Technology</p></article>
+      <!-- Both hackathon walkthroughs run with local sample data. -->
+      <section class="wrap block" id="hackathons">
+        <div class="row heading">
+          <h2>Hackathon projects</h2>
+          <a class="more" href="#achievements"
+            >Awards &amp; certificates <svg class="i"><use href="#down" /></svg
+          ></a>
+        </div>
+        <div class="grid hacks">
+          <article class="hack pulse" id="stackpulse">
+            <div class="hack-copy">
+              <svg class="app-icon" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M2 21h8l5-15 8 28 5-18 3 5h7" />
+              </svg>
+              <h3>StackPulse</h3>
+              <p>Track uptime and share service status</p>
+              <button class="launch" data-demo="pulse" aria-label="Try the StackPulse demo">
+                Try demo <svg class="i"><use href="#ext" /></svg>
+              </button>
+            </div>
+            <div
+              class="monitor"
+              role="img"
+              aria-label="Sample monitor showing operational, 99.98% uptime, 138 ms response time"
+            >
+              <div class="screenhead"><i></i><i></i><i></i><small>StackPulse</small></div>
+              <div class="screenbody">
+                <b><i></i> Operational</b> <small>Uptime</small><strong data-count>99.98%</strong>
+                <div class="ticks">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+                  ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+                  ><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <small>Response time</small><strong data-count>138 ms</strong>
+                <svg viewBox="0 0 220 70">
+                  <defs>
+                    <linearGradient id="lit" x2="0" y2="1">
+                      <stop stop-color="#6df5d5" stop-opacity=".4" />
+                      <stop offset="1" stop-color="#6df5d5" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M0 49 12 43 19 45 33 32 44 40 50 39 57 11 62 54 70 47 80 44 88 37 99 40 108 28 120 36 131 30 141 38 151 4 156 42 167 32 177 37 190 29 200 34 220 23V70H0Z"
+                    fill="url(#lit)"
+                    stroke="#61eac6"
+                    stroke-width="2.5"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+          </article>
+          <article class="hack verify" id="smartverify">
+            <div class="hack-copy">
+              <svg class="app-icon" viewBox="0 0 40 40" aria-hidden="true">
+                <path
+                  d="M4 13V7q0-3 3-3h6m14 0h6q3 0 3 3v6m0 14v6q0 3-3 3h-6m-14 0H7q-3 0-3-3v-6M11 20l6 6 12-13"
+                />
+              </svg>
+              <h3>SmartVerify</h3>
+              <p>Read product labels with OCR</p>
+              <button class="launch" data-demo="verify" aria-label="Try the SmartVerify demo">
+                Try demo <svg class="i"><use href="#ext" /></svg>
+              </button>
+            </div>
+            <div
+              class="scanner"
+              role="img"
+              aria-label="Sample label for loose leaf green tea, 250 grams, MRP 180 rupees"
+            >
+              <div class="packet">
+                <div class="seam"></div>
+                <div class="leaf">✳</div>
+                <strong>Green Tea</strong><small>Loose Leaf</small>
+                <div class="labelprint">
+                  <b>Net wt. 250 g</b><b>MRP ₹180</b>
+                  <div></div>
+                </div>
+                <div class="seam"></div>
+              </div>
+              <div class="scanbox"><i></i></div>
+              <div class="verified">✓</div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="wrap block" id="achievements" aria-labelledby="certificates">
+        <div class="heading"><h2 id="certificates">Awards &amp; certificates</h2></div>
+        <div class="grid credentials">
+          <article class="credential intern">
+            <div class="paper">
+              <img src="certificates/capulus.webp" loading="lazy" decoding="async"
+                alt="Kishor Y completed a six-month AI/ML software engineering internship at Capulus Technologies Private Limited, working on multilingual named entity recognition." />
+            </div>
+            <div class="record">
+              <span class="kind"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4z M9 7V4h6v3M4 12h16m-8-1v3" /></svg>Internship</span>
+              <h3>Capulus Technologies</h3>
+              <p>Software Engineering Intern · AI/ML</p>
+              <span class="when">24 Oct 2025 – 24 Apr 2026</span>
+              <a class="more" data-certificate href="certificates/capulus.webp"
+                aria-label="View certificate for Capulus Technologies">View certificate <svg class="i"><use href="#ext" /></svg></a>
+            </div>
+          </article>
+          <article class="credential award">
+            <div class="paper">
+              <img src="certificates/aignite-2025.webp" loading="lazy" decoding="async"
+                alt="Kishor Y received third place for Eco for Change at TECHXHIBIT, AIgnite 2.0, Adichunchanagiri Institute of Technology." />
+            </div>
+            <div class="record">
+              <span class="kind"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3q0 6 5 6m9-6h4q0 6-5 6m-4 2v5M8 20h8" /></svg>Third place</span>
+              <h3>AIgnite 2.0</h3>
+              <p>Eco for Change · TECHXHIBIT</p>
+              <span class="when">13–14 Oct 2025</span>
+              <a class="more" data-certificate href="certificates/aignite-2025.webp"
+                aria-label="View certificate for AIgnite 2.0">View certificate <svg class="i"><use href="#ext" /></svg></a>
+            </div>
+          </article>
+          <article class="credential event">
+            <div class="paper">
+              <img src="certificates/avishkar-2026.webp" loading="lazy" decoding="async"
+                alt="Kishor Y participated in AVISHKAR 2026 at Adichunchanagiri Institute of Technology, Chikkamagaluru." />
+            </div>
+            <div class="record">
+              <span class="kind"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3" /></svg>Participation</span>
+              <h3>AVISHKAR 2K26</h3>
+              <p>Adichunchanagiri Institute of Technology</p>
+              <span class="when">25–26 Nov 2026</span>
+              <a class="more" data-certificate href="certificates/avishkar-2026.webp"
+                aria-label="View certificate for AVISHKAR 2K26">View certificate <svg class="i"><use href="#ext" /></svg></a>
+            </div>
+          </article>
+          <article class="credential event">
+            <div class="paper">
+              <img src="certificates/sih-2026.webp" loading="lazy" decoding="async"
+                alt="Kishor Y, CSE (Data Science), participated in the 2026 Smart India Internal Hackathon at Adichunchanagiri Institute of Technology, Chikkamagaluru." />
+            </div>
+            <div class="record">
+              <span class="kind"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3" /></svg>Participation</span>
+              <h3>Smart India Internal Hackathon</h3>
+              <p>Adichunchanagiri Institute of Technology</p>
+              <span class="when">11–12 Sep 2026</span>
+              <a class="more" data-certificate href="certificates/sih-2026.webp"
+                aria-label="View certificate for Smart India Internal Hackathon">View certificate <svg class="i"><use href="#ext" /></svg></a>
+            </div>
+          </article>
         </div>
       </section>
       <section class="wrap block" id="about">
@@ -376,7 +433,7 @@
           </article>
           <article>
             <p>
-              I am an aspiring data engineer and data analyst focused on Python, SQL, data pipelines, data quality and business intelligence. I enjoy turning raw data into reliable, actionable reports.
+              I use Python and SQL to build data pipelines, check data quality and turn raw records into Power BI reports. I’m especially interested in how the numbers behind a dashboard are calculated.
             </p>
             <a class="more" href="Kishor-Y-Resume.pdf" download
               >Download résumé <svg class="i"><use href="#download" /></svg

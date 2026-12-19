@@ -32,6 +32,7 @@ let timer;
 $("#close").onclick = () => dialog.close();
 dialog.onclose = () => {
   clearInterval(timer);
+  dialog.classList.remove("viewer");
 };
 dialog.onclick = (e) => {
   if (e.target === dialog) {
@@ -43,7 +44,7 @@ dialog.onclick = (e) => {
 document.querySelectorAll("[data-demo]").forEach(
   (button) =>
     (button.onclick = () => {
-      const demos = { return: returns, drive, pulse, verify, certificate };
+      const demos = { return: returns, drive, pulse, verify };
       demos[button.dataset.demo]();
       dialog.showModal();
       dialog.scrollTop = 0;
@@ -297,18 +298,38 @@ function verify() {
   select(0);
 }
 
-function certificate() {
-  $("#demoName").textContent = "Internship completion certificate";
-  $("#body").innerHTML = `<p>Certificate transcript · 24 April 2026</p>
-  <div class="cert">
-    <h3>Capulus Technologies Private Limited</h3>
-    <small>Ref. CT/INTRN/2026/002</small>
-    <p>To whomsoever it may concern</p>
-    <p>This is to certify that Mr. Kishor Y, pursuing a Bachelor's Degree in Computer Science &amp; Engineering (Data Science) from Adhichunchanagiri Institute of Technology, Chikmagalur has successfully completed 6 Months internship programme from 24/10/2025 to 24/04/2026 at this company as Software Engineering Intern – Artificial Intelligence and Machine Learning.</p>
-    <p>During the period of his internship programme, he has worked on Multilingual Named Entity Recognition and he was found punctual, hardworking and inquisitive.</p>
-    <p>We wish him success in life.</p>
-    <p>For Capulus Technologies Pvt. Ltd.<br>Director</p>
-  </div>`;
+// Each credential is a normal file link even if scripts are blocked.
+// The experience link reuses the same card, image and description.
+const credentials = [...document.querySelectorAll(".credential")];
+for (const link of document.querySelectorAll("[data-certificate]")) {
+  const card = credentials.find((entry) => entry.querySelector("a").href === link.href);
+  if (!card || !dialog.showModal) continue;
+  link.setAttribute("aria-haspopup", "dialog");
+  link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const image = card.querySelector("img").cloneNode();
+    image.loading = "eager";
+    const full = document.createElement("a");
+    full.href = link.href;
+    full.target = "_blank";
+    full.rel = "noopener";
+    full.className = "more";
+    full.textContent = "Full size ↗︎";
+    const download = document.createElement("a");
+    download.href = link.href;
+    download.download = "Kishor-Y-" + link.pathname.split("/").pop();
+    download.className = "more";
+    download.textContent = "Download ↓";
+    const actions = document.createElement("div");
+    actions.className = "row";
+    actions.append(full, download);
+    $("#demoName").textContent = card.querySelector("h3").textContent;
+    $("#body").replaceChildren(image, actions);
+    dialog.classList.add("viewer");
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
 }
 
 // Motion controls and progressive enhancement

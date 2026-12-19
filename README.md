@@ -6,10 +6,10 @@ This is a static GitHub Pages site. Open index.html in a browser or serve the di
 
 ## Customize
 
-- Edit index.html for content, links, navigation, social sharing metadata and sample counters. Keep the five existing section IDs for shared links.
+- Edit index.html for content, links, navigation, social sharing metadata and sample counters. Keep the existing section IDs for shared links.
 - Set the colors in the :root and light theme blocks in style.css. Canvas colors are in resize() in script.js. The roles array controls the cycling introduction.
 - Keep the image files and Kishor-Y-Resume.pdf beside index.html. The portrait has a custom SVG clip path for this photo. For a different photo, update the path or remove the clip-path attribute on the SVG image.
-- In script.js, certificate() displays a text transcript. To show a signed certificate later, add a public copy and link it in that function.
+- To add a certificate, put only the recipient’s own page in certificates/ as a WebP. Copy one .credential article in index.html and update both image paths, the description, label, title and date. The grid and viewer adapt automatically. Keep the internship and award first, then list participation by most recent date.
 - Push changes to main. The Pages source is the repository root. Check the Pages deployment under Actions. For changes to CSS or JS, update their version query strings in index.html to refresh cached assets.
 
 ## Demonstrations
