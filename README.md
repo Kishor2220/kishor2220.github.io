@@ -14,7 +14,7 @@ This is a static GitHub Pages site. Open index.html in a browser or serve the di
 
 ## ReturnIQ-360 gallery
 
-The [featured project](https://kishor2220.github.io/#returniq) shows six Power BI screenshots with historical Olist sales and simulated returns. The site does not connect to PostgreSQL. The browser calculator uses the captured net loss of R$217,169, independently of the Power BI controls.
+The [featured project](https://kishor2220.github.io/#returniq) shows six Power BI screenshots with historical Olist sales and simulated returns. The site does not connect to PostgreSQL. The captured report includes legacy repeated simulated cases; new simulator batches exclude previously processed items. See [the project limitations](https://github.com/Kishor2220/ReturnIQ-360-Analytics/blob/main/KNOWN_LIMITATIONS.md). The browser calculator uses the captured net loss of R$217,169, independently of the Power BI controls.
 
 When publishing a new snapshot, replace the matching report pages under returniq/ at 1327 × 746. Check the six sidebar hit areas in style.css, the page titles and overview in index.html, and the notes and calculator baseline in enableReport() in script.js. Publish only the report area.
 
